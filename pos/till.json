@@ -1,0 +1,22 @@
+{
+  "id": "pos.till",
+  "says": "A point of sale in one sheet. Stock the shelf with products. Ring one up for cash and it is paid at once; ring it up on card and it waits at the reader, which approves it three seconds later. A paid sale can be shown as a receipt, or refunded. The reader is a stub: nothing is charged. A sale stays where it was rung, so the sheet keeps no running total.",
+  "kinds": {
+    "product": ["item", "price"],
+    "sale": ["item", "price", "qty", "tender", "status"]
+  },
+  "boxes": {
+    "shelf": "product",
+    "reader": "sale",
+    "sales": "sale",
+    "refunds": "sale"
+  },
+  "moves": {
+    "stock": { "to": "pos.till.shelf" },
+    "cash": { "from": "pos.till.shelf", "to": "pos.till.sales", "with": { "qty": "1", "tender": "cash", "status": "paid" } },
+    "card": { "from": "pos.till.shelf", "to": "pos.till.reader", "with": { "qty": "1", "tender": "card", "status": "waiting for the reader" } },
+    "approve": { "when": "pos.till.reader", "after": 3, "to": "pos.till.sales", "with": { "status": "paid, approved by the reader" } },
+    "receipt": { "from": "pos.till.sales" },
+    "refund": { "from": "pos.till.sales", "to": "pos.till.refunds", "with": { "status": "refunded" } }
+  }
+}

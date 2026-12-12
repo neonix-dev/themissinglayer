@@ -30,7 +30,8 @@
     "email.touch": "What whoever is at the device can do: send, read, look. With email.wire: fields and a button to send, and the rows of both boxes open.",
     "email.stub": "A stub on the other end: ten seconds after a mail arrives in sent it puts an answer in the inbox. Unloaded, nothing answers, and a reader answers through Shape: {\"to\": \"email.wire.inbox\", \"with\": {\"subject\": the subject, \"body\": the answer}}.",
     "notes.wire": "What exists in a notebook: the kind note (title, text) and one box of notes, notes.wire.notes.",
-    "notes.touch": "What whoever is at the device can do with the notebook: write a note, read one back. With notes.wire: fields and a button to write, and the notes open."
+    "notes.touch": "What whoever is at the device can do with the notebook: write a note, read one back. With notes.wire: fields and a button to write, and the notes open.",
+    "pos.till": "A point of sale in one sheet: the kinds product (item, price) and sale (item, price, qty, tender, status); a shelf, a card reader, sales and refunds; stock, cash, card, receipt and refund. A stub reader approves a card sale three seconds after it arrives."
   },
   "examples": [
     { "name": "Mail", "says": "Send a mail; ten seconds later a stub answers it.", "shapes": [{ "load": "email.wire" }, { "load": "email.touch" }, { "load": "email.stub" }] },
