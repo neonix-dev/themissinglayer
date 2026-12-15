@@ -56,6 +56,8 @@ body[data-skin="7"] .rack::before{content:"";position:absolute;left:8px;right:8p
 
 body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}body[data-skin="5"] .ice,body[data-skin="6"] .ice,body[data-skin="9"] .ice{display:none}
 
+.mixb{position:absolute;top:10px;left:10px;z-index:3;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--rackb);background:rgba(0,0,0,.35);color:var(--tc);cursor:pointer;display:grid;place-items:center;padding:0}.mixb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mixp{position:absolute;top:56px;left:10px;right:10px;z-index:4;padding:12px 14px;border-radius:12px;border:2px solid var(--rackb);background:rgba(10,4,6,.94);color:#f6ead0;display:grid;gap:8px}.mixp[hidden]{display:none}.mixr{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;font-weight:600}.mixr input{width:100%;height:36px;accent-color:var(--led)}.mixc{justify-self:end;height:40px;padding:0 18px;border-radius:8px;border:1.5px solid var(--rackb);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 .skins{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
 .skins button{height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.55);background:rgba(10,20,40,.55);color:#fff;font:600 18px "Saira Semi Condensed",sans-serif;cursor:pointer}
 .skins button[aria-pressed=true]{background:#ff3b2f;border-color:#fff}
@@ -69,6 +71,8 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 <main><div class="rack"><svg class="ice" id="ice" preserveAspectRatio="none" aria-hidden="true"></svg>
 
 <style>.greet{text-align:center;padding:6px 4px 0}.mc{font-family:var(--tf);font-size:30px;line-height:1.05;color:var(--tc);text-shadow:var(--ts)}.to,.from{font-size:15px;line-height:1.2;font-weight:600;color:var(--mut)}.to:empty{display:none}</style>
+<button class="mixb" id="mixb" aria-label="Mixer" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+<div class="mixp" id="mixp" hidden><div class="mixr"><span>Melody</span><input type="range" min="0" max="2" step=".05" data-k="m" aria-label="Melody volume"></div><div class="mixr"><span>Beat</span><input type="range" min="0" max="2" step=".05" data-k="b" aria-label="Beat volume"></div><div class="mixr"><span>Drone</span><input type="range" min="0" max="2" step=".05" data-k="d" aria-label="Drone volume"></div><button class="mixc" id="mixc">Done</button></div>
 <header class="greet"><div class="to" id="to"></div><div class="mc">Merry Christmas</div><div class="from">from Neonix</div></header>
 
 <div class="scr"><span class="eng">1</span><canvas id="sky" style="height:214px"></canvas></div>
@@ -160,6 +164,8 @@ function size(){const d=window.devicePixelRatio||1;WW=sky.clientWidth;sky.width=
 const ro=new ResizeObserver(size);ro.observe(document.querySelector('main'));size();
 const ring=document.getElementById('ring'),RC=2*Math.PI*61;
 
+let MIX={m:1,b:1,d:1};try{Object.assign(MIX,JSON.parse(localStorage.getItem('xmasMix')||'{}'))}catch(e){}
+let mg,dg;
 let ctx=null,an=null,buf=null,master,tb,nf,noise,timer,ni,nb,loopN,tA=0,bA=0;
 const beatNow=()=>ctx?bA+(ctx.currentTime-tA)/B:0;
 const tAt=b=>tA+(b-bA)*B;
@@ -267,7 +273,7 @@ else if(b=='dhin'){bayan(t,.85);dayan(t,1,[.08,.035,.02,.01,.006])}
 else if(b=='tin'){dayan(t,1,[.075,.03,.018,.009,.005])}
 else{dayan(t,.22,[.05,.06,.05,.035,.02]);strike(t,4200,.06)}}
 const BOLS=['dha','dhin','dhin','dha','dha','dhin','dhin','dha','dha','tin','tin','ta','ta','dhin','dhin','dha'];
-function startDrone(t){[[SA/2,.035],[SA*3/4,.022],[SA/4,.03]].forEach(([f,v])=>{const o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;o.type='sawtooth';o.frequency.value=f;o.connect(lp);lp.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*tone().dr,t+1.2);o.start(t)})}
+function startDrone(t){[[SA/2,.035],[SA*3/4,.022],[SA/4,.03]].forEach(([f,v])=>{const o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;o.type='sawtooth';o.frequency.value=f;o.connect(lp);lp.connect(g);g.connect(dg);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*tone().dr,t+1.2);o.start(t)})}
 
 function nz(t,type,f,q,a,dec,dest){const s=ctx.createBufferSource(),h=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;h.type=type;h.frequency.value=f;h.Q.value=q;s.connect(h);h.connect(g);g.connect(dest||tb);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0004,t+dec);s.start(t);s.stop(t+dec+.02)}
 function sleigh(t,a){[6200,7800,9400].forEach((f,i)=>nz(t+i*.006,'bandpass',f,6,a,.16))}
@@ -292,7 +298,7 @@ const setP=on=>{pico.innerHTML=on?'<path d="M56 54h6v22h-6zM68 54h6v22h-6z"/>':'
 let starting=false;
 async function play(){if(starting)return;starting=true;try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){starting=false;return}
 master=ctx.createGain();an=ctx.createAnalyser();an.fftSize=2048;buf=new Float32Array(an.fftSize);master.connect(an);an.connect(ctx.destination);
-tb=ctx.createGain();tb.gain.value=tvol*tone().tb;tb.connect(master);nf=ctx.createBiquadFilter();nf.type='lowpass';nf.frequency.value=tone().lp;nf.Q.value=.3;nf.connect(master);
+tb=ctx.createGain();tb.gain.value=tvol*tone().tb*MIX.b;tb.connect(master);mg=ctx.createGain();mg.gain.value=MIX.m;mg.connect(master);dg=ctx.createGain();dg.gain.value=MIX.d;dg.connect(master);nf=ctx.createBiquadFilter();nf.type='lowpass';nf.frequency.value=tone().lp;nf.Q.value=.3;nf.connect(mg);
 noise=ctx.createBuffer(1,ctx.sampleRate*.1,ctx.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
 setP(true);
 await loadBufs(ctx);if(!ctx){starting=false;return}
@@ -302,6 +308,8 @@ function restart(){stop();play()}
 playB.addEventListener('click',()=>ctx?stop():play());
 {const raw=decodeURIComponent((location.hash||'').slice(1)).replace(/[-_]+/g,' ').trim();if(raw)document.getElementById('to').textContent='To '+raw.slice(0,40)}
 goHome();build();upd();requestAnimationFrame(frame);
+{const mb=document.getElementById('mixb'),mp=document.getElementById('mixp');const tog=o=>{mp.hidden=!o;mb.setAttribute('aria-expanded',o)};mb.addEventListener('click',()=>tog(mp.hidden));document.getElementById('mixc').addEventListener('click',()=>tog(false));
+mp.querySelectorAll('input').forEach(r=>{r.value=MIX[r.dataset.k];r.addEventListener('input',()=>{MIX[r.dataset.k]=+r.value;try{localStorage.setItem('xmasMix',JSON.stringify(MIX))}catch(e){}if(ctx){const now=ctx.currentTime;if(r.dataset.k=='m')mg.gain.setTargetAtTime(MIX.m,now,.05);if(r.dataset.k=='b')tb.gain.setTargetAtTime(tvol*tone().tb*MIX.b,now,.05);if(r.dataset.k=='d')dg.gain.setTargetAtTime(MIX.d,now,.05)}})})}
 {const nav=document.getElementById('skins');const setSkin=k=>{skin=k;document.body.dataset.skin=k;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));try{localStorage.setItem('xmasSkin4',k)}catch(e){}};nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSkin(b.dataset.k)});setSkin(['6','8'].includes(skin)?skin:'6')}
 {const ic=document.getElementById('ice');const w=400;ic.setAttribute('viewBox','0 0 '+w+' 16');let d='';for(let px=0;px<w;px+=9){const h=5+((px*7)%11);d+='M'+px+' 0L'+(px+4.5)+' '+h+'L'+(px+9)+' 0Z'}ic.innerHTML='<rect width="'+w+'" height="3" fill="#eaf6ff"/><path d="'+d+'" fill="#d7eefc" opacity=".9"/>'}
 {const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
