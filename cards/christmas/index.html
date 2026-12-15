@@ -62,13 +62,11 @@ canvas{display:block;width:100%}
 </style>
 <div class="ctl"><span class="e2">2</span>
 <div class="wl"><button class="k nb t-song" id="bSong" aria-label="Next song"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next song</div></div>
-<div class="p"><svg id="knob" viewBox="0 0 130 130" width="116" height="116" role="slider" aria-label="Speed" aria-valuemin="60" aria-valuemax="200" tabindex="0">
+<div class="p"><svg id="knob" viewBox="0 0 130 130" width="116" height="116" role="button" aria-label="Play or pause" tabindex="0">
 <defs><radialGradient id="kg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".55" stop-color="#b9b8b4"/><stop offset="1" stop-color="#6d6c69"/></radialGradient><radialGradient id="pg" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#3a3836"/><stop offset="1" stop-color="#121110"/></radialGradient></defs>
 <circle cx="65" cy="65" r="61" fill="none" stroke="#1a1816" stroke-width="5"/>
 <circle id="ring" cx="65" cy="65" r="61" fill="none" stroke="#ff3b2f" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 384" transform="rotate(-90 65 65)"/>
-<g id="kticks"></g>
-<g id="kbody" style="cursor:grab"><circle cx="65" cy="65" r="46" fill="url(#kg)" stroke="#2a2928"/><line x1="65" y1="23" x2="65" y2="34" stroke="#7a1d0c" stroke-width="4" stroke-linecap="round"/></g>
-<g id="cap" style="cursor:pointer"><circle cx="65" cy="65" r="26" fill="url(#pg)" stroke="#000"/><g id="pico" fill="#f3ead8"><path d="M58 53 L76 65 L58 77Z"/></g></g>
+<g id="cap" style="cursor:pointer"><circle cx="65" cy="65" r="52" fill="url(#pg)" stroke="#000"/><g id="pico" fill="#f3ead8" transform="translate(65 65) scale(1.7) translate(-65 -65)"><path d="M58 53 L76 65 L58 77Z"/></g></g>
 </svg><div class="cap" id="kcap"></div></div>
 <div class="wr"><button class="k nb t-a" id="bA" aria-label="Next raga, warm wheel"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next raga</div></div>
 <div class="sl"><button class="k sel t-beat" id="bBeat" aria-label="Next beat"></button><div class="cap">Tap: next beat</div></div>
@@ -121,14 +119,11 @@ let ctx=null,an=null,buf=null,master,tb,nf,noise,timer,ni,nb,loopN,tA=0,bA=0;
 const beatNow=()=>ctx?bA+(ctx.currentTime-tA)/B:0;
 const tAt=b=>tA+(b-bA)*B;
 function setTempo(v){if(ctx){bA=beatNow();tA=ctx.currentTime}B=60/v}
-{const kb=document.getElementById('kbody'),kt=document.getElementById('kticks'),kn=document.getElementById('knob'),cap=document.getElementById('kcap');
-for(let a=-135;a<=135;a+=13.5){const r=a*Math.PI/180,l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',65+49*Math.sin(r));l.setAttribute('y1',65-49*Math.cos(r));l.setAttribute('x2',65+(a%67.5==0?56:53)*Math.sin(r));l.setAttribute('y2',65-(a%67.5==0?56:53)*Math.cos(r));l.setAttribute('stroke','#d9c99a');l.setAttribute('stroke-width','1.5');kt.appendChild(l)}
-const rng=document.getElementById('spdR');rng.addEventListener('input',()=>setB(+rng.value));
-const draw=()=>{rng.value=bpm;kb.setAttribute('transform','rotate('+(-135+(bpm-60)/140*270).toFixed(1)+' 65 65)');cap.innerHTML='Turn: speed '+bpm+'<br>Tap: play / pause';kn.setAttribute('aria-valuenow',bpm)};
-const setB=v=>{bpm=Math.round(Math.max(60,Math.min(200,v)));setTempo(bpm);draw()};
-let drag=false,y0=0,b0=0;kb.addEventListener('pointerdown',e=>{drag=true;kb.setPointerCapture(e.pointerId);y0=e.clientY;b0=bpm});
-kb.addEventListener('pointermove',e=>{if(drag)setB(b0+(y0-e.clientY)*.8)});kb.addEventListener('pointerup',()=>drag=false);kb.addEventListener('pointercancel',()=>drag=false);
-kn.addEventListener('keydown',e=>{if(e.key=='ArrowUp'||e.key=='ArrowRight'){setB(bpm+2);e.preventDefault()}if(e.key=='ArrowDown'||e.key=='ArrowLeft'){setB(bpm-2);e.preventDefault()}if(e.key==' '||e.key=='Enter'){ctx?stop():play();e.preventDefault()}});draw()}
+{const kn=document.getElementById('knob'),cap=document.getElementById('kcap'),rng=document.getElementById('spdR');
+cap.textContent='Tap: play / pause';
+const setB=v=>{bpm=Math.round(Math.max(60,Math.min(200,v)));setTempo(bpm);rng.value=bpm;rng.setAttribute('aria-valuetext',bpm+' beats a minute')};
+rng.addEventListener('input',()=>setB(+rng.value));
+kn.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){ctx?stop():play();e.preventDefault()}});setB(bpm)}
 let santaPrev=150,santaY=150,santaRow=-1,SSC=1.6;
 function reindeer(x,cx,cy,ph){x.save();x.translate(cx,cy);x.scale(1.3*SSC/1.6,1.3*SSC/1.6);x.strokeStyle='#5a3618';x.lineWidth=2;x.lineCap='round';
 const sw=Math.sin(ph)*.6;[[-6,sw],[-3,-sw],[5,-sw],[8,sw]].forEach(([lx,a])=>{x.beginPath();x.moveTo(lx,2);x.lineTo(lx+Math.sin(a)*6,2+Math.cos(a)*7);x.stroke()});
