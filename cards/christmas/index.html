@@ -16,7 +16,7 @@ main{max-width:520px;margin:0 auto;padding:6px}
 .rack{position:relative;background:var(--rack);border:2px solid var(--rackb);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);padding:8px;display:grid;gap:8px}
 .ice{position:absolute;left:10px;right:10px;top:-2px;height:16px;pointer-events:none}
 .kar{height:50px;margin:8px 0 0;padding:5px 8px;box-sizing:border-box;text-align:center;border-radius:8px;background:rgba(0,0,0,.35);font-family:var(--tf);line-height:1.15}
-#kar1{font-size:20px;color:var(--ink);opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#kar2{font-size:13px;color:var(--mut);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kar1{display:inline-block;max-width:none;font-size:20px;color:var(--ink);opacity:.95;white-space:nowrap}#kar2{display:table;margin:0 auto;font-size:13px;color:var(--mut);opacity:.7;white-space:nowrap}
 #kar1 span{transition:color .12s}#kar1 .sung{color:var(--hi,#ffd77a)}#kar1 .now{color:var(--hi,#fff);text-shadow:0 0 8px var(--hi,#ffd77a),0 0 2px #fff}
 .scr{position:relative;border:4px solid var(--scrb);border-radius:var(--scrr,8px);background:#04122a;overflow:hidden}
 .scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 0 0,rgba(235,248,255,.7),rgba(235,248,255,0) 20%),radial-gradient(circle at 100% 0,rgba(235,248,255,.55),rgba(235,248,255,0) 16%),radial-gradient(circle at 0 100%,rgba(235,248,255,.5),rgba(235,248,255,0) 14%),radial-gradient(circle at 100% 100%,rgba(235,248,255,.65),rgba(235,248,255,0) 20%);box-shadow:inset 0 0 10px rgba(220,240,255,.6)}
@@ -166,8 +166,9 @@ const LYR=[
 let KL=[],kCur=-1,kSong=-1;const kar1=document.getElementById('kar1'),kar2=document.getElementById('kar2');
 function karBuild(){const Y=LYR[song],N=EV.length;let i=0;KL=Y.l.map(t=>t.split(' ').map(w=>({w,n:(i++-Y.pk+N)%N})));kSong=song;kCur=-1;window._karCount=[song,EV.length,i]}
 const karHTML=ln=>ln.map(t=>'<span>'+(t.w.endsWith('-~')?t.w.slice(0,-1):t.w.endsWith('-')?t.w.slice(0,-1):t.w).replace(/_/g,' ')+(/-~?$/.test(t.w)?'':' ')+'</span>').join('');
+function karFit(el,f){el.style.fontSize=f+'px';const w=el.parentNode.clientWidth-16;let z=f;while(el.scrollWidth>w&&z>9){z-=.5;el.style.fontSize=z+'px'}}
 function karFrame(){if(!kar1)return;if(kSong!=song||KL.length==0)karBuild();const b=ctx?((beatNow()%LOOP)+LOOP)%LOOP:-1,i=b<0?-1:noteAt(b);let li=0;if(i>=0)li=Math.max(0,KL.findIndex(ln=>ln.some(t=>t.n==i)));
-if(li!=kCur){kCur=li;kar1.innerHTML=karHTML(KL[li]);kar2.innerHTML=karHTML(KL[(li+1)%KL.length])}
+if(li!=kCur){kCur=li;kar1.innerHTML=karHTML(KL[li]);kar2.innerHTML=karHTML(KL[(li+1)%KL.length]);karFit(kar1,20);karFit(kar2,13)}
 const sp=kar1.children,ln=KL[li];let hit=ln.findIndex(t=>t.n==i);for(let k=0;k<sp.length;k++)sp[k].className=i<0?'':k<hit?'sung':k==hit?'now':''}
 function goHome(){beat=S().n=='Mountain King'?3:S().meter==3?1:0}
 const retarget=()=>{tgt=EV.map(semiE);upd()};
