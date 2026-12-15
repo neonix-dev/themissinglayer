@@ -76,7 +76,7 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 <style>
 .ctl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px 6px;align-items:center;padding:12px 6px 6px;border:1.5px solid var(--ctlb);border-radius:12px}
 .ctl>.e2{position:absolute;top:-9px;right:12px;padding:0 4px;background:var(--e2);font-size:13px;font-weight:600;color:var(--mut)}
-.wl{grid-column:1;grid-row:1}.wr{grid-column:3;grid-row:1}.sl{grid-column:1;grid-row:2}.sr{grid-column:3;grid-row:2}
+.wl{grid-column:1;grid-row:1}.wr{grid-column:3;grid-row:1/3;align-self:center}.sl{grid-column:1;grid-row:2}.sr{grid-column:3;grid-row:2}
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .k.t-song{background:var(--cs);color:var(--cst)}.t-song .win{background:var(--ws);color:var(--wst)}
 .k.t-a{background:var(--ca);color:var(--cat)}.t-a .win{background:var(--wa);color:var(--wat)}
@@ -86,6 +86,7 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 #spdR{flex:1;height:44px;accent-color:var(--led);cursor:pointer}
 .lab{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:18px}
 .bpills{width:100%;height:auto;padding:0}.bpills span{font-size:16px!important}
+.tog{position:relative;width:34px;height:64px;border-radius:17px;background:#0a0807;border:2px solid currentColor;box-shadow:inset 0 2px 6px #000}.tog i{position:absolute;left:3px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6dd,#c9a24a 70%,#7a5a12);top:35px;transition:top .12s ease-out;box-shadow:0 2px 3px #000}.tog.up i{top:3px}
 .nb.off .win{filter:grayscale(.8) brightness(.55)}#knob{touch-action:none;display:block}#knob:focus-visible{outline:2px solid var(--hi);border-radius:50%}
 .p{grid-column:2;grid-row:1/3;display:grid;justify-items:center;align-self:center}
 .pb{width:88px;height:88px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer}.pb svg{width:100%;height:100%}
@@ -112,9 +113,8 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 <circle id="ring" cx="65" cy="65" r="61" fill="none" style="stroke:var(--led)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 384" transform="rotate(-90 65 65)"/>
 <g id="cap" style="cursor:pointer"><circle cx="65" cy="65" r="52" style="fill:var(--pb);stroke:var(--pbs)" stroke-width="2"/><circle cx="65" cy="65" r="45" fill="none" style="stroke:var(--pbi)" stroke-width="2" stroke-dasharray="var(--pbd)"/><g id="pico" style="fill:var(--pbt)" transform="translate(65 65) scale(1.7) translate(-65 -65)"><path d="M58 53 L76 65 L58 77Z"/></g></g>
 </svg><div class="cap" id="kcap"></div></div>
-<div class="wr"><button class="k nb t-a" id="bA" aria-label="Next 7-note raga"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>7 notes</span><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next raga</div></div>
+<div class="wr"><button class="k nb t-a" id="bA" aria-label="Next 7-note raga"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Raga</span><span class="win"><b></b></span><span class="tog" aria-hidden="true"><i></i></span><span class="dots"></span></button><div class="cap">Flip: next raga</div></div>
 <div class="sl"><button class="k nb t-beat" id="bBeat" aria-label="Next beat"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/></svg>Beat</span><span class="sel bpills" id="bBeatP"></span></button><div class="cap">Tap: next beat</div></div>
-<div class="sr"><button class="k nb t-b" id="bB" aria-label="Next 5-note raga"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>5 notes</span><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next raga</div></div>
 <div class="spr"><span class="slow">Slower</span><input type="range" id="spdR" min="60" max="200" step="1" value="170" aria-label="Speed"><span class="fast">Faster</span></div>
 </div>
 
@@ -146,15 +146,15 @@ LOOP=Math.round(st);tgt=EV.map(semiE);disp=tgt.slice()}
 function goHome(){beat=S().meter==3?1:0}
 const retarget=()=>{tgt=EV.map(semiE);upd()};
 
-const bSong=document.getElementById('bSong'),wA=document.getElementById('bA'),wB=document.getElementById('bB');
+const bSong=document.getElementById('bSong'),wA=document.getElementById('bA');
 const bBeat=document.getElementById('bBeat'),bBeatP=document.getElementById('bBeatP');
 const pills=(el,labels,i)=>{el.style.gridTemplateColumns='repeat('+labels.length+',1fr)';el.innerHTML=labels.map((l,k)=>'<span'+(k==i?' class="on"':'')+'><i></i>'+l+'</span>').join('')};
 bBeat.addEventListener('click',()=>{beat=(beat+1)%3;upd()});
 const dots=(el,n,i)=>{el.querySelectorAll('.dots')[el.querySelectorAll('.dots').length-1].innerHTML=Array.from({length:n},(_,k)=>'<i'+(k==i?' class="on"':'')+'></i>').join('')};
 function upd(){bSong.querySelector('b').textContent=S().n;dots(bSong,SONGS.length,song);pills(bBeatP,['4/4','3/4','6/8'],beat);
-[wA,wB].forEach((el,w)=>{const m=PAL[w][idx[w]];el.querySelector('b').textContent=m[1];dots(el,5,act==w?idx[w]:-1);el.classList.toggle('off',act!=w)})}
+[wA].forEach((el,w)=>{const m=PAL[w][idx[w]];el.querySelector('b').textContent=m[1];dots(el,5,act==w?idx[w]:-1);el.classList.toggle('off',act!=w)})}
 bSong.addEventListener('click',()=>{song=(song+1)%SONGS.length;goHome();build();upd();restart()});
-[wA,wB].forEach((el,w)=>el.addEventListener('click',()=>{if(act==w)idx[w]=(idx[w]+1)%5;act=w;retarget()}));
+[wA].forEach((el,w)=>el.addEventListener('click',()=>{idx[w]=(idx[w]+1)%5;act=w;el.querySelector('.tog').classList.toggle('up');retarget()}));
 const sky=document.getElementById('sky'),wc=sky.getContext('2d');let WW=0,WH=214;
 function size(){const d=window.devicePixelRatio||1;WW=sky.clientWidth;sky.width=WW*d;sky.height=WH*d;wc.setTransform(d,0,0,d,0,0)}
 const ro=new ResizeObserver(size);ro.observe(document.querySelector('main'));size();
