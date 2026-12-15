@@ -122,7 +122,7 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 <nav class="skins" id="skins" aria-label="Card look"><button data-k="6">1</button><button data-k="8">2</button></nav></main>
 <script>
 {
-let B=60/170,bpm=170,tvol=.5;
+let B=60/170,bpm=170,tvol=1.5;
 const SA=261.63;
 const PAL=[
 [['','Bilawal',[0,2,4,5,7,9,11]],['','Yaman',[0,2,4,6,7,9,11]],['','Khamaj',[0,2,4,5,7,9,{a:11,d:10}]],['','Kafi',[0,2,3,5,7,9,10]],['','Desh',[0,2,4,5,7,9,{a:11,d:10}]]],
@@ -271,7 +271,7 @@ function startDrone(t){[[SA/2,.035],[SA*3/4,.022],[SA/4,.03]].forEach(([f,v])=>{
 
 function nz(t,type,f,q,a,dec,dest){const s=ctx.createBufferSource(),h=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;h.type=type;h.frequency.value=f;h.Q.value=q;s.connect(h);h.connect(g);g.connect(dest||tb);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0004,t+dec);s.start(t);s.stop(t+dec+.02)}
 function sleigh(t,a){[6200,7800,9400].forEach((f,i)=>nz(t+i*.006,'bandpass',f,6,a,.16))}
-function kick(t,a){osc(110,t,a,.28,tb,44)}
+function kick(t,a){osc(160,t,a,.3,tb,55);nz(t,'bandpass',2500,1,a*.25,.02)}
 function rim(t,a){nz(t,'bandpass',1900,1.5,a,.09);osc(330,t,a*.4,.05,tb)}
 function ting(t,a,dec){[2790,4130,5560].forEach((f,i)=>osc(f,t,a/(i+1),dec,tb))}
 function chik(t,a){nz(t,'highpass',5000,.7,a,.05)}
