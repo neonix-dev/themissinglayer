@@ -56,7 +56,7 @@ body[data-skin="7"] .rack::before{content:"";position:absolute;left:8px;right:8p
 
 body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}body[data-skin="5"] .ice,body[data-skin="6"] .ice,body[data-skin="9"] .ice{display:none}
 
-.skins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.skins{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
 .skins button{height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.55);background:rgba(10,20,40,.55);color:#fff;font:600 18px "Saira Semi Condensed",sans-serif;cursor:pointer}
 .skins button[aria-pressed=true]{background:#ff3b2f;border-color:#fff}
 .skins button:focus-visible{outline:3px solid #ffd77a;outline-offset:2px}
@@ -86,7 +86,7 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 #spdR{flex:1;height:44px;accent-color:var(--led);cursor:pointer}
 .lab{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:18px}
 .bpills{width:100%;height:auto;padding:0}.bpills span{font-size:16px!important}
-.tog{position:relative;width:34px;height:64px;border-radius:17px;background:#0a0807;border:2px solid currentColor;box-shadow:inset 0 2px 6px #000}.tog i{position:absolute;left:3px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6dd,#c9a24a 70%,#7a5a12);top:35px;transition:top .12s ease-out;box-shadow:0 2px 3px #000}.tog.up i{top:3px}
+.tog{position:relative;width:34px;height:58px;border-radius:17px;background:#0a0807;border:2px solid currentColor;box-shadow:inset 0 2px 6px #000}.tog i{position:absolute;left:3px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6dd,#c9a24a 70%,#7a5a12);top:35px;transition:top .12s ease-out;box-shadow:0 2px 3px #000}.tog.up i{top:3px}
 .nb.off .win{filter:grayscale(.8) brightness(.55)}#knob{touch-action:none;display:block}#knob:focus-visible{outline:2px solid var(--hi);border-radius:50%}
 .p{grid-column:2;grid-row:1/3;display:grid;justify-items:center;align-self:center}
 .pb{width:88px;height:88px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer}.pb svg{width:100%;height:100%}
@@ -113,21 +113,21 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 <circle id="ring" cx="65" cy="65" r="61" fill="none" style="stroke:var(--led)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 384" transform="rotate(-90 65 65)"/>
 <g id="cap" style="cursor:pointer"><circle cx="65" cy="65" r="52" style="fill:var(--pb);stroke:var(--pbs)" stroke-width="2"/><circle cx="65" cy="65" r="45" fill="none" style="stroke:var(--pbi)" stroke-width="2" stroke-dasharray="var(--pbd)"/><g id="pico" style="fill:var(--pbt)" transform="translate(65 65) scale(1.7) translate(-65 -65)"><path d="M58 53 L76 65 L58 77Z"/></g></g>
 </svg><div class="cap" id="kcap"></div></div>
-<div class="wr"><button class="k nb t-a" id="bA" aria-label="Next 7-note raga"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Raga</span><span class="win"><b></b></span><span class="tog" aria-hidden="true"><i></i></span><span class="dots"></span></button><div class="cap">Flip: next raga</div></div>
+<div class="wr"><button class="k nb t-a" id="bA" aria-label="Flip raga switch"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Raga</span><span class="win"><b></b></span><span class="dots dup"></span><span class="tog up" aria-hidden="true"><i></i></span><span class="dots ddn"></span></button><div class="cap">Flip up or down: next raga</div></div>
 <div class="sl"><button class="k nb t-beat" id="bBeat" aria-label="Next beat"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/></svg>Beat</span><span class="sel bpills" id="bBeatP"></span></button><div class="cap">Tap: next beat</div></div>
 <div class="spr"><span class="slow">Slower</span><input type="range" id="spdR" min="60" max="200" step="1" value="170" aria-label="Speed"><span class="fast">Faster</span></div>
 </div>
 
 </div>
-<nav class="skins" id="skins" aria-label="Card look"><button data-k="6">1</button><button data-k="8">2</button><button data-k="9">3</button></nav></main>
+<nav class="skins" id="skins" aria-label="Card look"><button data-k="6">1</button><button data-k="8">2</button></nav></main>
 <script>
 {
 let B=60/170,bpm=170,tvol=.5;
 const SA=261.63;
 const PAL=[
 [['','Bilawal',[0,2,4,5,7,9,11]],['','Yaman',[0,2,4,6,7,9,11]],['','Khamaj',[0,2,4,5,7,9,{a:11,d:10}]],['','Bhairavi',[0,1,3,5,7,8,10]],['','Puriya Dhanashri',[0,1,4,6,7,8,11]]],
-[['','Bhoop',[0,2,4,null,7,9,null]],['','Durga',[0,2,null,5,7,9,null]],['','Shivaranjani',[0,2,3,null,7,9,null]],['','Malkauns',[0,null,3,5,null,8,10]],['','Hansadhwani',[0,2,4,null,7,null,11]]]];
-let act=0,idx=[0,0],beat=0;
+[['','Kafi',[0,2,3,5,7,9,10]],['','Bhairav',[0,1,4,5,7,8,11]],['','Asavari',[0,2,3,5,7,8,10]],['','Todi',[0,1,3,6,7,8,11]],['','Marwa',[0,1,4,6,null,9,11]]]];
+let act=0,idx=[0,-1],beat=0;
 const DG={S:0,r:1,g:2,m:3,P:4,d:5,n:6};
 const pn=x=>{let o=0;if(x[0]=='.'){o=-1;x=x.slice(1)}if(x.endsWith("'")){o=1;x=x.slice(0,-1)}return[DG[x],o]};
 const L=(s,d=1)=>s.split(' ').map(n=>{const m=n.match(/^(.+?)(?::([\d.]+))?$/);return[m[1],m[2]?+m[2]:d]});
@@ -136,7 +136,7 @@ const SONGS=[
 {n:'Twinkle',meter:4,raw:(()=>{const a=L('S S P P d d P:2'),b=L('m m g g r r S:2'),c=L('P P m m g g r:2');return[].concat(a,b,c,c,a,b)})(),tone:{lp:3200,rel:.45,dr:.6,tb:.7,vel:.5}},
 {n:'We Wish You',meter:3,raw:L('S S:.5 r:.5 S:.5 .n:.5 .d .d .d r r:.5 g:.5 r:.5 S:.5 .n .P .P g g:.5 m:.5 g:.5 r:.5 S .d .P:.5 .P:.5 .d r .n S:2 .P'),tone:{lp:6000,rel:.25,dr:.9,tb:.85,vel:.55}}];
 let song=0,EV=[],LOOP=0,tgt=[],disp=[];
-const scale=()=>PAL[act][idx[act]][2];
+const scale=()=>PAL[act][Math.max(0,idx[act])][2];
 function semi(g,o,dir){const sc=scale();let v=sc[g],k=g,oo=o;while(v===null){k+=dir;if(k>6){k=0;oo++}if(k<0){k=6;oo--}v=sc[k]}if(typeof v=='object')v=dir>0?v.a:v.d;return v+12*oo}
 const semiE=e=>semi(e.g,e.o,e.dir);
 const S=()=>SONGS[song],tone=()=>S().tone;
@@ -152,9 +152,9 @@ const pills=(el,labels,i)=>{el.style.gridTemplateColumns='repeat('+labels.length
 bBeat.addEventListener('click',()=>{beat=(beat+1)%3;upd()});
 const dots=(el,n,i)=>{el.querySelectorAll('.dots')[el.querySelectorAll('.dots').length-1].innerHTML=Array.from({length:n},(_,k)=>'<i'+(k==i?' class="on"':'')+'></i>').join('')};
 function upd(){bSong.querySelector('b').textContent=S().n;dots(bSong,SONGS.length,song);pills(bBeatP,['4/4','3/4','6/8'],beat);
-[wA].forEach((el,w)=>{const m=PAL[w][idx[w]];el.querySelector('b').textContent=m[1];dots(el,5,act==w?idx[w]:-1);el.classList.toggle('off',act!=w)})}
+{const m=PAL[act][idx[act]];wA.querySelector('b').textContent=m[1];[['.dup',0],['.ddn',1]].forEach(([q,l])=>{wA.querySelector(q).innerHTML=Array.from({length:5},(_,k)=>'<i'+(act==l&&idx[l]==k?' class="on"':'')+'></i>').join('')});wA.querySelector('.tog').classList.toggle('up',act==0)}}
 bSong.addEventListener('click',()=>{song=(song+1)%SONGS.length;goHome();build();upd();restart()});
-[wA].forEach((el,w)=>el.addEventListener('click',()=>{idx[w]=(idx[w]+1)%5;act=w;el.querySelector('.tog').classList.toggle('up');retarget()}));
+wA.addEventListener('click',()=>{act=1-act;idx[act]=(idx[act]+1)%5;retarget()});
 const sky=document.getElementById('sky'),wc=sky.getContext('2d');let WW=0,WH=214;
 function size(){const d=window.devicePixelRatio||1;WW=sky.clientWidth;sky.width=WW*d;sky.height=WH*d;wc.setTransform(d,0,0,d,0,0)}
 const ro=new ResizeObserver(size);ro.observe(document.querySelector('main'));size();
@@ -302,7 +302,7 @@ function restart(){stop();play()}
 playB.addEventListener('click',()=>ctx?stop():play());
 {const raw=decodeURIComponent((location.hash||'').slice(1)).replace(/[-_]+/g,' ').trim();if(raw)document.getElementById('to').textContent='To '+raw.slice(0,40)}
 goHome();build();upd();requestAnimationFrame(frame);
-{const nav=document.getElementById('skins');const setSkin=k=>{skin=k;document.body.dataset.skin=k;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));try{localStorage.setItem('xmasSkin4',k)}catch(e){}};nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSkin(b.dataset.k)});setSkin(['6','8','9'].includes(skin)?skin:'6')}
+{const nav=document.getElementById('skins');const setSkin=k=>{skin=k;document.body.dataset.skin=k;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));try{localStorage.setItem('xmasSkin4',k)}catch(e){}};nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSkin(b.dataset.k)});setSkin(['6','8'].includes(skin)?skin:'6')}
 {const ic=document.getElementById('ice');const w=400;ic.setAttribute('viewBox','0 0 '+w+' 16');let d='';for(let px=0;px<w;px+=9){const h=5+((px*7)%11);d+='M'+px+' 0L'+(px+4.5)+' '+h+'L'+(px+9)+' 0Z'}ic.innerHTML='<rect width="'+w+'" height="3" fill="#eaf6ff"/><path d="'+d+'" fill="#d7eefc" opacity=".9"/>'}
 {const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rs(){const d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:8+Math.random()*18,p:Math.random()*6.28}))}
