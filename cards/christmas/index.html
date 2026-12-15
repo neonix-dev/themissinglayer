@@ -76,7 +76,7 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 <style>
 .ctl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px 6px;align-items:center;padding:12px 6px 6px;border:1.5px solid var(--ctlb);border-radius:12px}
 .ctl>.e2{position:absolute;top:-9px;right:12px;padding:0 4px;background:var(--e2);font-size:13px;font-weight:600;color:var(--mut)}
-.wl{grid-column:1;grid-row:1}.wr{grid-column:3;grid-row:1/3;align-self:center}.sl{grid-column:1;grid-row:2}.sr{grid-column:3;grid-row:2}
+.wl{grid-column:1;grid-row:1}.wr{grid-column:3;grid-row:1/3;align-self:stretch;display:flex;flex-direction:column}.wr .nb{flex:1;align-content:space-evenly}.sl{grid-column:1;grid-row:2}.sr{grid-column:3;grid-row:2}
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .k.t-song{background:var(--cs);color:var(--cst)}.t-song .win{background:var(--ws);color:var(--wst)}
 .k.t-a{background:var(--ca);color:var(--cat)}.t-a .win{background:var(--wa);color:var(--wat)}
@@ -113,7 +113,7 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 <circle id="ring" cx="65" cy="65" r="61" fill="none" style="stroke:var(--led)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 384" transform="rotate(-90 65 65)"/>
 <g id="cap" style="cursor:pointer"><circle cx="65" cy="65" r="52" style="fill:var(--pb);stroke:var(--pbs)" stroke-width="2"/><circle cx="65" cy="65" r="45" fill="none" style="stroke:var(--pbi)" stroke-width="2" stroke-dasharray="var(--pbd)"/><g id="pico" style="fill:var(--pbt)" transform="translate(65 65) scale(1.7) translate(-65 -65)"><path d="M58 53 L76 65 L58 77Z"/></g></g>
 </svg><div class="cap" id="kcap"></div></div>
-<div class="wr"><button class="k nb t-a" id="bA" aria-label="Flip raga switch"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Raga</span><span class="win"><b></b></span><span class="dots dup"></span><span class="tog up" aria-hidden="true"><i></i></span><span class="dots ddn"></span></button><div class="cap">Flip up or down: next raga</div></div>
+<div class="wr"><button class="k nb t-a" id="bA" aria-label="Flip raga switch"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Raga</span><span class="win"><b></b></span><span class="dots dup"></span><span class="tog up" aria-hidden="true"><i></i></span><span class="dots ddn"></span></button><div class="cap">Flip: next raga</div></div>
 <div class="sl"><button class="k nb t-beat" id="bBeat" aria-label="Next beat"><span class="lab"><svg class="ico" viewBox="0 0 24 24"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/></svg>Beat</span><span class="sel bpills" id="bBeatP"></span></button><div class="cap">Tap: next beat</div></div>
 <div class="spr"><span class="slow">Slower</span><input type="range" id="spdR" min="60" max="200" step="1" value="170" aria-label="Speed"><span class="fast">Faster</span></div>
 </div>
