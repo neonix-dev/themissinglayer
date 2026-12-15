@@ -35,6 +35,11 @@ canvas{display:block;width:100%}
 .ctl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 6px;align-items:center;padding:12px 6px 6px;border:1.5px solid rgba(232,200,120,.45);border-radius:12px}
 .ctl>.e2{position:absolute;top:-9px;right:12px;padding:0 4px;background:#1a442f;font-size:13px;font-weight:600;color:var(--mut)}
 .wl{grid-column:1;grid-row:1}.wr{grid-column:3;grid-row:1}.sl{grid-column:1;grid-row:2}.sr{grid-column:3;grid-row:2}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.k.t-song{background:linear-gradient(#5a1a1a,#250808);color:#ffd9c9}.t-song .win{background:#f6e7c9;color:#7a1d0c}
+.k.t-a{background:linear-gradient(#5a4512,#231a05);color:#ffe3a0}
+.k.t-b{background:linear-gradient(#35255e,#140c2a);color:#d9ccff}.t-b .win{background:linear-gradient(#cbbcf5,#a996e6);color:#241046}
+.k.t-beat{background:linear-gradient(#14405e,#06182a);color:#cfe9ff;height:96px!important}.t-beat span{font-size:12px!important}.t-beat span svg{width:22px;height:22px}
 .nb.off .win{filter:grayscale(.8) brightness(.55)}#knob{touch-action:none;display:block}#knob:focus-visible{outline:2px solid var(--hi);border-radius:50%}
 .p{grid-column:2;grid-row:1/3;display:grid;justify-items:center;align-self:center}
 .pb{width:88px;height:88px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer}.pb svg{width:100%;height:100%}
@@ -42,11 +47,11 @@ canvas{display:block;width:100%}
 .k{width:100%;border:1px solid #000;border-radius:6px;background:linear-gradient(#2c2a28,#141312);box-shadow:0 3px 0 #0b0a09,inset 0 1px 0 rgba(255,255,255,.12);color:var(--ink);font:inherit;cursor:pointer}
 .k:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0a09}.k:focus-visible,.pb:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 .nb{display:grid;gap:5px;justify-items:center;padding:6px 4px}
-.win{display:block;width:100%;padding:4px 2px;background:linear-gradient(var(--amb),var(--amb2));border:3px solid #171512;border-radius:3px;color:#2b1806;text-align:center;line-height:1.1}
+.win{display:flex;align-items:center;justify-content:center;height:42px;width:100%;padding:2px;background:linear-gradient(var(--amb),var(--amb2));border:3px solid #171512;border-radius:3px;color:#2b1806;text-align:center;line-height:1.1}
 .win b{display:block;font-size:14px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.win small{display:block;font-size:12px;font-weight:600;opacity:.75}
 .dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#5a1612}.dots i.on{background:var(--led);box-shadow:0 0 6px var(--led)}
 .sel{display:grid;align-items:center;height:52px;padding:0 4px}
-.sel span{display:grid;justify-items:center;gap:3px;font-size:16px;font-weight:600;white-space:nowrap}.sel i{width:8px;height:8px;border-radius:50%;background:#5a1612}.sel span.on{color:var(--hi)}.sel span.on i{background:var(--led);box-shadow:0 0 6px var(--led)}
+.sel span{display:grid;justify-items:center;gap:4px;font-size:16px;font-weight:600;white-space:nowrap}.sel i{width:8px;height:8px;border-radius:50%;background:#5a1612}.sel span.on{color:var(--hi)}.sel span.on i{background:var(--led);box-shadow:0 0 6px var(--led)}
 .rs{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600}.rs svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
 .sp{grid-column:1/4;grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px}
 .sys{width:auto;flex:1;max-width:46%}
@@ -54,7 +59,7 @@ canvas{display:block;width:100%}
 .bpmv{display:inline-block;padding:2px 10px;background:linear-gradient(var(--amb),var(--amb2));border:3px solid #171512;border-radius:3px;color:#2b1806;font-size:16px;font-weight:600}
 </style>
 <div class="ctl"><span class="e2">2</span>
-<div class="wl"><button class="k nb" id="bSong" aria-label="Next song"><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next song</div></div>
+<div class="wl"><button class="k nb t-song" id="bSong" aria-label="Next song"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next song</div></div>
 <div class="p"><svg id="knob" viewBox="0 0 130 130" width="116" height="116" role="slider" aria-label="Speed" aria-valuemin="60" aria-valuemax="200" tabindex="0">
 <defs><radialGradient id="kg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".55" stop-color="#b9b8b4"/><stop offset="1" stop-color="#6d6c69"/></radialGradient><radialGradient id="pg" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#3a3836"/><stop offset="1" stop-color="#121110"/></radialGradient></defs>
 <circle cx="65" cy="65" r="61" fill="none" stroke="#1a1816" stroke-width="5"/>
@@ -63,9 +68,9 @@ canvas{display:block;width:100%}
 <g id="kbody" style="cursor:grab"><circle cx="65" cy="65" r="46" fill="url(#kg)" stroke="#2a2928"/><line x1="65" y1="23" x2="65" y2="34" stroke="#7a1d0c" stroke-width="4" stroke-linecap="round"/></g>
 <g id="cap" style="cursor:pointer"><circle cx="65" cy="65" r="26" fill="url(#pg)" stroke="#000"/><g id="pico" fill="#f3ead8"><path d="M58 53 L76 65 L58 77Z"/></g></g>
 </svg><div class="cap" id="kcap"></div></div>
-<div class="wr"><button class="k nb" id="bA" aria-label="Next raga, first wheel"><span class="win"><b></b><small></small></span><span class="dots"></span></button><div class="cap">Tap: next raga</div></div>
-<div class="sl"><button class="k sel" id="bBeat" aria-label="Next beat"></button><div class="cap">Tap: next beat</div></div>
-<div class="sr"><button class="k nb" id="bB" aria-label="Next raga, second wheel"><span class="win"><b></b><small></small></span><span class="dots"></span></button><div class="cap">Tap: next raga</div></div>
+<div class="wr"><button class="k nb t-a" id="bA" aria-label="Next raga, warm wheel"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next raga</div></div>
+<div class="sl"><button class="k sel t-beat" id="bBeat" aria-label="Next beat"></button><div class="cap">Tap: next beat</div></div>
+<div class="sr"><button class="k nb t-b" id="bB" aria-label="Next raga, cool wheel"><svg class="ico" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next raga</div></div>
 </div>
 
 </div></main>
@@ -100,8 +105,8 @@ const bBeat=document.getElementById('bBeat');
 const pills=(el,labels,i)=>{el.style.gridTemplateColumns='repeat('+labels.length+',1fr)';el.innerHTML=labels.map((l,k)=>'<span'+(k==i?' class="on"':'')+'><i></i>'+l+'</span>').join('')};
 bBeat.addEventListener('click',()=>{beat=(beat+1)%3;upd()});
 const dots=(el,n,i)=>{el.querySelectorAll('.dots')[el.querySelectorAll('.dots').length-1].innerHTML=Array.from({length:n},(_,k)=>'<i'+(k==i?' class="on"':'')+'></i>').join('')};
-function upd(){bSong.querySelector('b').textContent=S().n;dots(bSong,SONGS.length,song);pills(bBeat,['1','2','3'],beat);
-[wA,wB].forEach((el,w)=>{const m=PAL[w][idx[w]];el.querySelector('b').textContent=m[1];el.querySelector('small').textContent=m[0];dots(el,5,idx[w]);el.classList.toggle('off',act!=w)})}
+function upd(){bSong.querySelector('b').textContent=S().n;dots(bSong,SONGS.length,song);pills(bBeat,['<svg class="ico" viewBox="0 0 24 24"><path d="M6 15a6 6 0 0 1 12 0v2H6z"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M12 4v2"/></svg>Bells','<svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/><path d="M15 2l3 4M9 2L6 6"/></svg>Drum','<svg class="ico" viewBox="0 0 24 24"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/></svg>Tick'],beat);
+[wA,wB].forEach((el,w)=>{const m=PAL[w][idx[w]];el.querySelector('b').textContent=m[1];dots(el,5,idx[w]);el.classList.toggle('off',act!=w)})}
 bSong.addEventListener('click',()=>{song=(song+1)%SONGS.length;goHome();build();upd();restart()});
 [wA,wB].forEach((el,w)=>el.addEventListener('click',()=>{if(act==w)idx[w]=(idx[w]+1)%5;act=w;retarget()}));
 const sky=document.getElementById('sky'),wc=sky.getContext('2d');let WW=0,WH=240;
