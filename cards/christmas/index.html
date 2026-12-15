@@ -32,7 +32,7 @@ canvas{display:block;width:100%}
 <div class="scr"><span class="eng">1</span><canvas id="sky" style="height:240px"></canvas></div>
 
 <style>
-.ctl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 6px;align-items:center;padding:12px 6px 6px;border:1.5px solid rgba(232,200,120,.45);border-radius:12px}
+.ctl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px 6px;align-items:center;padding:12px 6px 6px;border:1.5px solid rgba(232,200,120,.45);border-radius:12px}
 .ctl>.e2{position:absolute;top:-9px;right:12px;padding:0 4px;background:#1a442f;font-size:13px;font-weight:600;color:var(--mut)}
 .wl{grid-column:1;grid-row:1}.wr{grid-column:3;grid-row:1}.sl{grid-column:1;grid-row:2}.sr{grid-column:3;grid-row:2}
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
@@ -40,6 +40,8 @@ canvas{display:block;width:100%}
 .k.t-a{background:linear-gradient(#5a4512,#231a05);color:#ffe3a0}
 .k.t-b{background:linear-gradient(#35255e,#140c2a);color:#d9ccff}.t-b .win{background:linear-gradient(#cbbcf5,#a996e6);color:#241046}
 .k.t-beat{background:linear-gradient(#14405e,#06182a);color:#cfe9ff;height:96px!important}.t-beat span{font-size:12px!important}.t-beat span svg{width:22px;height:22px}
+.spr{grid-column:1/4;grid-row:3;display:flex;align-items:center;gap:10px;padding:4px 4px 2px;font-size:13px;font-weight:600;color:var(--mut)}
+#spdR{flex:1;height:44px;accent-color:#ff3b2f;cursor:pointer}
 .nb.off .win{filter:grayscale(.8) brightness(.55)}#knob{touch-action:none;display:block}#knob:focus-visible{outline:2px solid var(--hi);border-radius:50%}
 .p{grid-column:2;grid-row:1/3;display:grid;justify-items:center;align-self:center}
 .pb{width:88px;height:88px;border-radius:50%;border:0;background:none;padding:0;cursor:pointer}.pb svg{width:100%;height:100%}
@@ -71,6 +73,7 @@ canvas{display:block;width:100%}
 <div class="wr"><button class="k nb t-a" id="bA" aria-label="Next raga, warm wheel"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next raga</div></div>
 <div class="sl"><button class="k sel t-beat" id="bBeat" aria-label="Next beat"></button><div class="cap">Tap: next beat</div></div>
 <div class="sr"><button class="k nb t-b" id="bB" aria-label="Next raga, cool wheel"><svg class="ico" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="win"><b></b></span><span class="dots"></span></button><div class="cap">Tap: next raga</div></div>
+<div class="spr"><span class="slow">Slower</span><input type="range" id="spdR" min="60" max="200" step="1" value="170" aria-label="Speed"><span class="fast">Faster</span></div>
 </div>
 
 </div></main>
@@ -120,7 +123,8 @@ const tAt=b=>tA+(b-bA)*B;
 function setTempo(v){if(ctx){bA=beatNow();tA=ctx.currentTime}B=60/v}
 {const kb=document.getElementById('kbody'),kt=document.getElementById('kticks'),kn=document.getElementById('knob'),cap=document.getElementById('kcap');
 for(let a=-135;a<=135;a+=13.5){const r=a*Math.PI/180,l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',65+49*Math.sin(r));l.setAttribute('y1',65-49*Math.cos(r));l.setAttribute('x2',65+(a%67.5==0?56:53)*Math.sin(r));l.setAttribute('y2',65-(a%67.5==0?56:53)*Math.cos(r));l.setAttribute('stroke','#d9c99a');l.setAttribute('stroke-width','1.5');kt.appendChild(l)}
-const draw=()=>{kb.setAttribute('transform','rotate('+(-135+(bpm-60)/140*270).toFixed(1)+' 65 65)');cap.innerHTML='Turn: speed '+bpm+'<br>Tap: play / pause';kn.setAttribute('aria-valuenow',bpm)};
+const rng=document.getElementById('spdR');rng.addEventListener('input',()=>setB(+rng.value));
+const draw=()=>{rng.value=bpm;kb.setAttribute('transform','rotate('+(-135+(bpm-60)/140*270).toFixed(1)+' 65 65)');cap.innerHTML='Turn: speed '+bpm+'<br>Tap: play / pause';kn.setAttribute('aria-valuenow',bpm)};
 const setB=v=>{bpm=Math.round(Math.max(60,Math.min(200,v)));setTempo(bpm);draw()};
 let drag=false,y0=0,b0=0;kb.addEventListener('pointerdown',e=>{drag=true;kb.setPointerCapture(e.pointerId);y0=e.clientY;b0=bpm});
 kb.addEventListener('pointermove',e=>{if(drag)setB(b0+(y0-e.clientY)*.8)});kb.addEventListener('pointerup',()=>drag=false);kb.addEventListener('pointercancel',()=>drag=false);
