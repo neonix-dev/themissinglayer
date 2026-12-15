@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Raga loop</title>
-<meta name="claude:search" content="A Christmas card that plays carols: Santa and his reindeer ride the melody rows across a North Pole night sky with an aurora, with a theme button that switches between a fireside and a gold-foil look, four screen styles at the bottom (melody rows, rooftops, snow globe, stage), over a board with a song button, a beat button, two raga wheels, and a big central knob for speed with play in the middle. Jingle Bells, Deck the Halls and We Wish You a Merry Christmas on piano, with slow falling snow and gliding pine trees behind.">
+<meta name="claude:search" content="A Christmas card that plays carols: Santa and his reindeer ride the melody rows across a North Pole night sky with an aurora, with a theme button that switches between a fireside and a gold-foil look, three screen styles at the bottom (melody rows, rooftops, stage), over a board with a song button, a beat button, two raga wheels, and a big central knob for speed with play in the middle. Jingle Bells, Deck the Halls and We Wish You a Merry Christmas on piano, with slow falling snow and gliding pine trees behind.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600&family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@600&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 .mixb{position:absolute;top:10px;left:10px;z-index:3;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--rackb);background:rgba(0,0,0,.35);color:var(--tc);cursor:pointer;display:grid;place-items:center;padding:0}.mixb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .thb{left:auto;right:10px}
 .mixp{position:absolute;top:56px;left:10px;right:10px;z-index:4;padding:12px 14px;border-radius:12px;border:2px solid var(--rackb);background:rgba(10,4,6,.94);color:#f6ead0;display:grid;gap:8px}.mixp[hidden]{display:none}.mixr{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;font-weight:600}.mixr input{width:100%;height:36px;accent-color:var(--led)}.mixc{justify-self:end;height:40px;padding:0 18px;border-radius:8px;border:1.5px solid var(--rackb);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
-.skins{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.skins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .skins button{height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.55);background:rgba(10,20,40,.55);color:#fff;font:600 18px "Saira Semi Condensed",sans-serif;cursor:pointer}
 .skins button[aria-pressed=true]{background:#ff3b2f;border-color:#fff}
 .skins button:focus-visible{outline:3px solid #ffd77a;outline-offset:2px}
@@ -125,7 +125,7 @@ body[data-skin="5"] .t-beat span.on{color:#c48a12;text-decoration:underline 3px}
 </div>
 
 </div>
-<nav class="skins" id="skins" aria-label="Screen"><button data-s="rows">1</button><button data-s="chimney">2</button><button data-s="globe">3</button><button data-s="stage">4</button></nav></main>
+<nav class="skins" id="skins" aria-label="Screen"><button data-s="rows">1</button><button data-s="chimney">2</button><button data-s="stage">3</button></nav></main>
 <script>
 {
 let B=60/170,bpm=170,tvol=1.5;
@@ -364,7 +364,7 @@ goHome();build();upd();requestAnimationFrame(frame);
 {const mb=document.getElementById('mixb'),mp=document.getElementById('mixp');const tog=o=>{mp.hidden=!o;mb.setAttribute('aria-expanded',o)};mb.addEventListener('click',()=>tog(mp.hidden));document.getElementById('mixc').addEventListener('click',()=>tog(false));
 mp.querySelectorAll('input').forEach(r=>{r.value=MIX[r.dataset.k];r.addEventListener('input',()=>{MIX[r.dataset.k]=+r.value;try{localStorage.setItem('xmasMix',JSON.stringify(MIX))}catch(e){}if(ctx){const now=ctx.currentTime;if(r.dataset.k=='m')mg.gain.setTargetAtTime(MIX.m,now,.05);if(r.dataset.k=='b')tb.gain.setTargetAtTime(tvol*tone().tb*MIX.b,now,.05);if(r.dataset.k=='d')dg.gain.setTargetAtTime(MIX.d,now,.05)}})})}
 {const setSkin=k=>{skin=k;document.body.dataset.skin=k;try{localStorage.setItem('xmasSkin5',k)}catch(e){}};const PAIR={'8':'rows','6':'chimney'};
-const nav=document.getElementById('skins');const setScene=k=>{scene=k;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==k));try{localStorage.setItem('xmasScene2',k)}catch(e){}};nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScene(b.dataset.s)});setScene(['rows','chimney','globe','stage'].includes(scene)?scene:'rows');document.getElementById('thb').addEventListener('click',()=>{const k=skin=='8'?'6':'8';setSkin(k);setScene(PAIR[k])});setSkin(['6','8'].includes(skin)?skin:'8')}
+const nav=document.getElementById('skins');const setScene=k=>{scene=k;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==k));try{localStorage.setItem('xmasScene2',k)}catch(e){}};nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScene(b.dataset.s)});setScene(['rows','chimney','stage'].includes(scene)?scene:'rows');document.getElementById('thb').addEventListener('click',()=>{const k=skin=='8'?'6':'8';setSkin(k);setScene(PAIR[k])});setSkin(['6','8'].includes(skin)?skin:'8')}
 {const ic=document.getElementById('ice');const w=400;ic.setAttribute('viewBox','0 0 '+w+' 16');let d='';for(let px=0;px<w;px+=9){const h=5+((px*7)%11);d+='M'+px+' 0L'+(px+4.5)+' '+h+'L'+(px+9)+' 0Z'}ic.innerHTML='<rect width="'+w+'" height="3" fill="#eaf6ff"/><path d="'+d+'" fill="#d7eefc" opacity=".9"/>'}
 {const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rs(){const d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:8+Math.random()*18,p:Math.random()*6.28}))}
