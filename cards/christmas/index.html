@@ -39,7 +39,7 @@ canvas{display:block;width:100%}
 .k.t-song{background:linear-gradient(#5a1a1a,#250808);color:#ffd9c9}.t-song .win{background:#f6e7c9;color:#7a1d0c}
 .k.t-a{background:linear-gradient(#5a4512,#231a05);color:#ffe3a0}
 .k.t-b{background:linear-gradient(#35255e,#140c2a);color:#d9ccff}.t-b .win{background:linear-gradient(#cbbcf5,#a996e6);color:#241046}
-.k.t-beat{background:linear-gradient(#14405e,#06182a);color:#cfe9ff;height:96px!important}.t-beat span{font-size:12px!important}.t-beat span svg{width:22px;height:22px}
+.k.t-beat{background:linear-gradient(#14405e,#06182a);color:#cfe9ff;height:91px!important}.t-beat span{font-size:17px!important}
 .spr{grid-column:1/4;grid-row:3;display:flex;align-items:center;gap:10px;padding:4px 4px 2px;font-size:13px;font-weight:600;color:var(--mut)}
 #spdR{flex:1;height:44px;accent-color:#ff3b2f;cursor:pointer}
 .nb.off .win{filter:grayscale(.8) brightness(.55)}#knob{touch-action:none;display:block}#knob:focus-visible{outline:2px solid var(--hi);border-radius:50%}
@@ -100,7 +100,7 @@ const S=()=>SONGS[song],tone=()=>S().tone;
 function build(){let st=0,raw=S().raw,prev=pn(raw[raw.length-1][0]),pd=1;
 EV=raw.map(([n,d])=>{const[g,o]=pn(n);const ab=o*7+g,pab=prev[1]*7+prev[0];if(ab>pab)pd=1;else if(ab<pab)pd=-1;const e={g,o,d,s:Math.round(st*1000)/1000,dir:pd};st+=d;prev=[g,o];return e});
 LOOP=Math.round(st);tgt=EV.map(semiE);disp=tgt.slice()}
-function goHome(){act=0;idx=[0,0];beat=0}
+function goHome(){act=0;idx=[0,0];beat=S().meter==3?1:0}
 const retarget=()=>{tgt=EV.map(semiE);upd()};
 
 const bSong=document.getElementById('bSong'),wA=document.getElementById('bA'),wB=document.getElementById('bB');
@@ -108,8 +108,8 @@ const bBeat=document.getElementById('bBeat');
 const pills=(el,labels,i)=>{el.style.gridTemplateColumns='repeat('+labels.length+',1fr)';el.innerHTML=labels.map((l,k)=>'<span'+(k==i?' class="on"':'')+'><i></i>'+l+'</span>').join('')};
 bBeat.addEventListener('click',()=>{beat=(beat+1)%3;upd()});
 const dots=(el,n,i)=>{el.querySelectorAll('.dots')[el.querySelectorAll('.dots').length-1].innerHTML=Array.from({length:n},(_,k)=>'<i'+(k==i?' class="on"':'')+'></i>').join('')};
-function upd(){bSong.querySelector('b').textContent=S().n;dots(bSong,SONGS.length,song);pills(bBeat,['<svg class="ico" viewBox="0 0 24 24"><path d="M6 15a6 6 0 0 1 12 0v2H6z"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M12 4v2"/></svg>Bells','<svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/><path d="M15 2l3 4M9 2L6 6"/></svg>Drum','<svg class="ico" viewBox="0 0 24 24"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/></svg>Tick'],beat);
-[wA,wB].forEach((el,w)=>{const m=PAL[w][idx[w]];el.querySelector('b').textContent=m[1];dots(el,5,idx[w]);el.classList.toggle('off',act!=w)})}
+function upd(){bSong.querySelector('b').textContent=S().n;dots(bSong,SONGS.length,song);pills(bBeat,['4/4','3/4','6/8'],beat);
+[wA,wB].forEach((el,w)=>{const m=PAL[w][idx[w]];el.querySelector('b').textContent=m[1];dots(el,5,act==w?idx[w]:-1);el.classList.toggle('off',act!=w)})}
 bSong.addEventListener('click',()=>{song=(song+1)%SONGS.length;goHome();build();upd();restart()});
 [wA,wB].forEach((el,w)=>el.addEventListener('click',()=>{if(act==w)idx[w]=(idx[w]+1)%5;act=w;retarget()}));
 const sky=document.getElementById('sky'),wc=sky.getContext('2d');let WW=0,WH=240;
@@ -205,11 +205,13 @@ function ting(t,a,dec){[2790,4130,5560].forEach((f,i)=>osc(f,t,a/(i+1),dec,tb))}
 function chik(t,a){nz(t,'highpass',5000,.7,a,.05)}
 function shaker(t,a){nz(t,'bandpass',5200,1.2,a,.07)}
 
-function perc(n,t){const k=song,M=S().meter,m=n%M,h=B/2;
-if(beat==2){if(m==0)kick(t,.35);else chik(t,.05);return}
-if(k==0){if(beat==0){sleigh(t,.05);sleigh(t+h,.03);if(m%2==0)kick(t,.35);else rim(t,.08)}else{sleigh(t,.04);if(m%2==0)kick(t,.4);else rim(t,.14)}}
-else if(k==1){if(beat==0){shaker(t,.035);shaker(t+h,.02);if(n%16==0)ting(t,.03,1.6)}else{if(m==0||m==2)ting(t,m==0?.035:.02,.6)}}
-else{if(beat==0){if(m==0)kick(t,.35);else sleigh(t,.04)}else{sleigh(t,.045);sleigh(t+h,.02);if(m==0)ting(t,.03,1)}}}
+function hitS(t){const k=song;if(k==0){kick(t,.38);sleigh(t,.05)}else if(k==1){ting(t,.03,1.2);shaker(t,.035)}else{kick(t,.35);ting(t,.02,.8)}}
+function hitM(t){const k=song;if(k==0){rim(t,.1);sleigh(t,.04)}else if(k==1)shaker(t,.035);else sleigh(t,.045)}
+function hitW(t){const k=song;if(k==0)sleigh(t,.028);else if(k==1)shaker(t,.02);else sleigh(t,.025)}
+function perc(n,t){const h=B/2;
+if(beat==0){const m=n%4;if(m==0)hitS(t);else if(m==2)hitM(t);else hitW(t);hitW(t+h)}
+else if(beat==1){const m=n%3;if(m==0)hitS(t);else hitW(t)}
+else{[0,1].forEach(j=>{const e=(n*2+j)%6,tt=t+j*h;if(e==0)hitS(tt);else if(e==3)hitM(tt);else hitW(tt)})}}
 function tick(){const ahead=ctx.currentTime+.15;
 while(true){const e=EV[ni],t=tAt(loopN*LOOP+e.s);if(t>ahead)break;piano(semiE(e),t,e.d*B);ni++;if(ni>=EV.length){ni=0;loopN++}}
 while(tAt(nb)<=ahead){perc(nb,tAt(nb));nb++}}
