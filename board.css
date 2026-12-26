@@ -141,3 +141,7 @@ h2 { font-size: .85rem; margin: 0; font-weight: 600; }
 }
 /* On a narrow screen the cover's theme select stands without its word, so it covers no part. */
 @media (max-width: 560px) { .cover .themes span { display: none; } }
+/* The logo stands over the title. A window too low for it, like a phone on its side, goes without. */
+.cover .mark { display: block; width: clamp(44px, 8vh, 80px); height: auto; margin: 0 auto 8px; }
+.cover .soon { margin-top: 6px; }
+@media (max-height: 600px) { .cover .mark { display: none; } }
